@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tobias Elementary PTO</title>
+    <meta
+      name="description"
+      content="The central landing page for L.C. Tobias Elementary PTO purpose, volunteer information, fundraising, bylaws, and contact links."
+    >
+    <link rel="icon" href="Tobias%20Tigers_Shield.svg" type="image/svg+xml">
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17130f;
+        --muted: #5b5148;
+        --paper: #fff8ef;
+        --cream: #fffdf8;
+        --orange: #d9772f;
+        --orange-deep: #9f4318;
+        --gold: #f4b744;
+        --blue: #2d87a4;
+        --line: #ead8c4;
+        --shadow: 0 20px 50px rgba(55, 32, 11, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 15% 5%, rgba(244, 183, 68, 0.22), transparent 24rem),
+          linear-gradient(180deg, #fff9f0 0%, #fffdf8 46%, #f8efe4 100%);
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      a {
+        color: var(--orange-deep);
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 4px;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid rgba(23, 19, 15, 0.1);
+        background: rgba(255, 253, 248, 0.94);
+        backdrop-filter: blur(14px);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        width: min(1120px, calc(100% - 2rem));
+        min-height: 76px;
+        margin: 0 auto;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        color: var(--ink);
+        font-weight: 800;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 0;
+      }
+
+      .brand img {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+      }
+
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.25rem;
+      }
+
+      .nav-links a {
+        min-height: 40px;
+        padding: 0.48rem 0.7rem;
+        border-radius: 6px;
+        color: var(--ink);
+        font-size: 0.92rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .nav-links a:hover {
+        background: #f5e5d2;
+      }
+
+      main {
+        overflow: hidden;
+      }
+
+      section {
+        scroll-margin-top: 96px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(210px, 330px);
+        gap: clamp(1.5rem, 5vw, 4rem);
+        align-items: center;
+        width: min(1120px, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: clamp(2.5rem, 7vw, 6rem) 0 clamp(2rem, 5vw, 4.5rem);
+      }
+
+      .eyebrow {
+        margin: 0 0 0.75rem;
+        color: var(--orange-deep);
+        font-size: 0.82rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        line-height: 1.08;
+      }
+
+      h1 {
+        max-width: 780px;
+        font-size: clamp(2.7rem, 7vw, 5.7rem);
+      }
+
+      h2 {
+        font-size: clamp(1.8rem, 4vw, 2.7rem);
+      }
+
+      h3 {
+        font-size: 1.05rem;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .hero-copy {
+        display: grid;
+        gap: 1.25rem;
+      }
+
+      .hero-copy > p {
+        max-width: 690px;
+        color: var(--muted);
+        font-size: clamp(1.05rem, 2vw, 1.25rem);
+      }
+
+      .hero-actions,
+      .social-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0.7rem 1rem;
+        border: 2px solid var(--ink);
+        border-radius: 6px;
+        background: var(--ink);
+        color: #fff;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .button.secondary {
+        background: transparent;
+        color: var(--ink);
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+      }
+
+      .hero-mark {
+        justify-self: center;
+        width: min(100%, 330px);
+        filter: drop-shadow(0 26px 35px rgba(55, 32, 11, 0.18));
+      }
+
+      .section {
+        padding: clamp(2.25rem, 6vw, 5rem) 0;
+      }
+
+      .section.accent {
+        background: var(--ink);
+        color: #fffaf1;
+      }
+
+      .section.accent a {
+        color: #fff0c5;
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 2rem));
+        margin: 0 auto;
+      }
+
+      .section-heading {
+        display: grid;
+        gap: 0.85rem;
+        max-width: 760px;
+        margin-bottom: 1.5rem;
+      }
+
+      .section-heading p {
+        color: var(--muted);
+        font-size: 1.06rem;
+      }
+
+      .accent .section-heading p {
+        color: #ecdcc8;
+      }
+
+      .two-column {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1rem;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .card,
+      .contact-item {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 253, 248, 0.82);
+        box-shadow: 0 10px 24px rgba(55, 32, 11, 0.08);
+      }
+
+      .card {
+        padding: 1.1rem;
+      }
+
+      .card h3 {
+        margin-bottom: 0.45rem;
+      }
+
+      .card p,
+      .card li {
+        color: var(--muted);
+      }
+
+      .accent .card {
+        border-color: rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: none;
+      }
+
+      .accent .card p,
+      .accent .card li {
+        color: #ecdcc8;
+      }
+
+      .list {
+        display: grid;
+        gap: 0.85rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .list li {
+        position: relative;
+        padding-left: 1.2rem;
+      }
+
+      .list li::before {
+        position: absolute;
+        left: 0;
+        color: var(--orange);
+        content: "•";
+        font-weight: 900;
+      }
+
+      .contact-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .contact-item {
+        display: grid;
+        gap: 0.45rem;
+        padding: 1rem;
+      }
+
+      .accent .contact-item {
+        border-color: rgba(255, 255, 255, 0.24);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: none;
+      }
+
+      .contact-item span {
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .accent .contact-item span {
+        color: #f4b744;
+      }
+
+      .contact-item a {
+        overflow-wrap: anywhere;
+        color: var(--orange-deep);
+        font-weight: 800;
+      }
+
+      .accent .contact-item a {
+        color: #fffdf8;
+      }
+
+      .feature {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(230px, 0.6fr);
+        gap: 1.5rem;
+        align-items: center;
+      }
+
+      .feature img {
+        justify-self: center;
+        width: min(100%, 260px);
+      }
+
+      .fundraising-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .social-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        min-height: 48px;
+        padding: 0.7rem 0.9rem;
+        border: 2px solid rgba(255, 255, 255, 0.28);
+        border-radius: 6px;
+        color: #fff;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .social-link:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .social-link svg {
+        width: 22px;
+        height: 22px;
+        flex: 0 0 auto;
+        fill: currentColor;
+      }
+
+      .contact-social {
+        margin-top: 1.25rem;
+      }
+
+      .footer {
+        padding: 2rem 0;
+        background: #0e0c09;
+        color: #e9dccf;
+        font-size: 0.92rem;
+      }
+
+      @media (max-width: 860px) {
+        .nav {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 0.75rem 0;
+        }
+
+        .nav-links {
+          justify-content: flex-start;
+        }
+
+        .hero,
+        .feature,
+        .two-column {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-mark {
+          max-width: 240px;
+        }
+
+        .card-grid,
+        .contact-list,
+        .fundraising-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 520px) {
+        body {
+          font-size: 16px;
+        }
+
+        .nav-links a {
+          padding: 0.45rem 0.55rem;
+          font-size: 0.86rem;
+        }
+
+        .brand span {
+          max-width: 13rem;
+        }
+
+        .hero-actions,
+        .social-links {
+          align-items: stretch;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Tobias Elementary PTO home">
+          <img src="Tobias%20Tigers_Shield.svg" alt="">
+          <span>Tobias PTO</span>
+        </a>
+        <div class="nav-links">
+          <a href="#purpose">Purpose</a>
+          <a href="#what-we-do">What We Do</a>
+          <a href="#volunteer">Volunteer</a>
+          <a href="#fundraising">Fundraising</a>
+          <a href="#bylaws">By-Laws</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="site-title">
+        <div class="hero-copy">
+          <p class="eyebrow">L.C. Tobias Elementary Parent Teacher Organization</p>
+          <h1 id="site-title">Supporting Tobias students, teachers, staff, and families.</h1>
+          <p>
+            The Tobias PTO helps build a connected school community through volunteer support,
+            family events, classroom enrichment, and fundraising for student experiences.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="mailto:PTOTobias@gmail.com?subject=I%20would%20like%20to%20learn%20more%20about%20Tobias%20PTO">Get Involved</a>
+            <a class="button secondary" href="#fundraising">Support Fundraising</a>
+          </div>
+        </div>
+        <img class="hero-mark" src="Tobias%20Tigers_Shield.svg" alt="Tobias Tigers shield logo">
+      </section>
+
+      <section class="section" id="purpose">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">Purpose</p>
+            <h2>Why the PTO exists</h2>
+            <p>
+              Our purpose is to enhance, expand, and improve educational opportunities for
+              Tobias Elementary students by raising funds and providing volunteer support for
+              students, teachers, staff, and families.
+            </p>
+          </div>
+          <div class="two-column">
+            <div class="card">
+              <h3>Everyone Belongs</h3>
+              <p>
+                All Tobias parents and guardians are members of the PTO. There are no dues or
+                membership fees, and families can participate in the ways that fit their time and interests.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Student Focused</h3>
+              <p>
+                PTO funds and volunteer hours support classroom needs, reading programs,
+                assemblies, field trips, school improvements, Art Literacy, and other enrichment.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section accent" id="what-we-do">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">What We Do</p>
+            <h2>Simple ways we help the school year feel richer</h2>
+            <p>
+              Tobias PTO organizes events, raises funds, and connects volunteers so students and
+              staff have extra support throughout the year.
+            </p>
+          </div>
+          <div class="card-grid">
+            <div class="card">
+              <h3>Family Events</h3>
+              <p>
+                We help create community moments such as dances, book fairs, Bingo Night, and
+                other gatherings for Tobias families.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Classroom Support</h3>
+              <p>
+                PTO volunteers and funds help teachers and staff with classroom needs,
+                school-wide programs, hospitality, and special projects.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Enrichment</h3>
+              <p>
+                Fundraising helps make field trips, assemblies, reading support, Art Literacy,
+                and other student experiences possible.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="volunteer">
+        <div class="wrap feature">
+          <div>
+            <div class="section-heading">
+              <p class="eyebrow">Volunteer</p>
+              <h2>Have a little time? We can help you find a fit.</h2>
+              <p>
+                Volunteers make PTO programs possible. Whether you can help in a classroom,
+                join a committee, support a fundraiser, or lend a hand at one event, we would
+                love to hear from you.
+              </p>
+            </div>
+            <a class="button" href="mailto:PTOTobias@gmail.com?subject=Volunteer%20Info%20Request&body=Hi%20Tobias%20PTO%2C%0A%0AI%20would%20like%20more%20information%20about%20volunteer%20opportunities.">Email for Volunteer Info</a>
+          </div>
+          <img src="Tobie%20Whistle%20Directing.png" alt="Tobi tiger mascot with a whistle">
+        </div>
+      </section>
+
+      <section class="section accent" id="fundraising">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">Fundraising</p>
+            <h2>Every contribution supports Tobias students</h2>
+            <p>
+              PTO fundraising helps pay for enrichment, events, classroom support, and school
+              community projects. Our primary fundraiser is Tiger Trek.
+            </p>
+          </div>
+          <div class="fundraising-grid">
+            <div class="card">
+              <h3>Tiger Trek</h3>
+              <p>
+                Tiger Trek is our main fundraiser of the year and a major source of support for
+                PTO programs.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Tobi Bites</h3>
+              <p>
+                Local restaurant nights give families an easy way to enjoy a meal while a portion
+                of sales supports the PTO.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Merch</h3>
+              <p>
+                Tobias spirit wear and merch help families show school pride while supporting
+                student programs.
+              </p>
+            </div>
+            <div class="card">
+              <h3>BottleDrop Blue Bags</h3>
+              <p>
+                Pre-tagged Blue Bags are available on request. Fill them with eligible Oregon
+                bottles and cans, return them to BottleDrop, and the proceeds support Tobias PTO.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Rewards Programs</h3>
+              <p>
+                Fred Meyer Community Rewards and Box Tops for Education are simple ways to
+                support the PTO through everyday shopping.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Corporate Matches</h3>
+              <p>
+                Many employers match donations or volunteer hours. Check with your workplace to
+                see whether your support can go even further.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="bylaws">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">By-Laws</p>
+            <h2>Organization documents</h2>
+            <p>
+              PTO by-laws are available for families and community members who want to understand
+              how the organization is structured and governed.
+            </p>
+          </div>
+          <a
+            class="button secondary"
+            href="https://docs.google.com/document/d/1uZANOzQNNKjML33guI7SQaZgkC5QDbj9fkxkB2dSV2A/edit?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View By-Laws
+          </a>
+        </div>
+      </section>
+
+      <section class="section accent" id="contact">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">Contact</p>
+            <h2>Questions, ideas, or ready to help?</h2>
+            <p>
+              Send us a note any time. The general PTO email is the best place for volunteer
+              questions and getting connected.
+            </p>
+          </div>
+          <div class="contact-list" aria-label="PTO contact emails">
+            <div class="contact-item">
+              <span>President</span>
+              <a href="mailto:PTOTobiasPresident@gmail.com">PTOTobiasPresident@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <span>Vice President</span>
+              <a href="mailto:PTOTobias@gmail.com">PTOTobias@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <span>Treasurer</span>
+              <a href="mailto:PTOTobiasTreasurer@gmail.com">PTOTobiasTreasurer@gmail.com</a>
+            </div>
+          </div>
+          <div class="social-links contact-social">
+            <a
+              class="social-link"
+              href="https://www.facebook.com/groups/241353149244262"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Tobias PTO Facebook group"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M22 12.06C22 6.48 17.52 2 11.94 2S2 6.48 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.5-3.91 3.79-3.91 1.1 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.78-1.63 1.57v1.9h2.78l-.44 2.91h-2.34V22C18.34 21.24 22 17.08 22 12.06z"></path>
+              </svg>
+              Facebook
+            </a>
+            <a
+              class="social-link"
+              href="https://www.instagram.com/tobias.elementary.pto"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Tobias PTO Instagram"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm4.2 3.3A4.7 4.7 0 1 1 7.3 12 4.7 4.7 0 0 1 12 7.3zm0 2A2.7 2.7 0 1 0 14.7 12 2.7 2.7 0 0 0 12 9.3zm5.05-2.45a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"></path>
+              </svg>
+              Instagram
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        Tobias Elementary PTO is a volunteer-led parent teacher organization supporting L.C.
+        Tobias Elementary students and families.
+      </div>
+    </footer>
+  </body>
+</html>
