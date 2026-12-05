@@ -14,5 +14,11 @@
 // },
 
 window.TOBIAS_PTO_EVENTS = [
+  {
+    title: "School Dance",
+    startDate: "2027-02-12",
+    time: "6:00–7:30 p.m.",
+    location: "Tobias Elementary Gym"
+  },
   // Add new events here, newest additions first.
 ];
