@@ -321,18 +321,6 @@
         font-weight: 800;
       }
 
-      .event-status {
-        width: fit-content;
-        padding: 0.1rem 0.45rem;
-        border-radius: 999px;
-        background: #f5e5d2;
-        color: var(--orange-deep);
-        font-size: 0.72rem;
-        font-weight: 800;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-      }
-
       .card {
         padding: 1.1rem;
       }
@@ -579,7 +567,7 @@
           <div class="section-heading">
             <p class="eyebrow">Events</p>
             <h2 id="events-title">What’s happening at Tobias</h2>
-            <p>Join Tobias families at an upcoming PTO event or catch up on a recent one.</p>
+            <p>Join Tobias families at an upcoming PTO event.</p>
           </div>
           <div class="event-grid" id="event-list"></div>
         </div>
@@ -844,17 +832,10 @@
             const start = parseDate(event.startDate);
             const end = parseDate(event.endDate || event.startDate);
             if (!start || !end) return null;
-            const hideAfter = new Date(end);
-            hideAfter.setMonth(hideAfter.getMonth() + 1);
-            return hideAfter >= today ? { ...event, start, end } : null;
+            return end >= today ? { ...event, start, end } : null;
           })
           .filter(Boolean)
-          .sort((a, b) => {
-            const aPast = a.end < today;
-            const bPast = b.end < today;
-            if (aPast !== bPast) return aPast ? 1 : -1;
-            return aPast ? b.start - a.start : a.start - b.start;
-          });
+          .sort((a, b) => a.start - b.start);
 
         const addText = (parent, className, text, tagName = "p") => {
           if (!text) return;
@@ -876,7 +857,6 @@
 
           const details = document.createElement("div");
           details.className = "event-details";
-          if (event.end < today) addText(details, "event-status", "Recently held", "span");
           addText(details, "", event.title, "h3");
 
           const dateRange = event.start.getTime() === event.end.getTime()

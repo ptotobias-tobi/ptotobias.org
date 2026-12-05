@@ -20,7 +20,7 @@ Edit `events.js` only. Add an object inside `window.TOBIAS_PTO_EVENTS` using thi
 ```
 
 - Dates must use `YYYY-MM-DD` so they behave consistently in every browser.
-- Do not manually remove an event just because it has passed. The page keeps recently held events visible, then automatically hides each one one calendar month after its end date.
+- Do not manually remove an event just because it has passed. The page automatically hides it after its end date. An event remains visible throughout its final day.
 - If no events are in range, the Events navigation link and the entire Events section hide automatically.
 - Keep event text concise. Use the event URL for lengthy details or registration forms.
 - Open `index.html` in a browser and confirm the event content and layout before committing.

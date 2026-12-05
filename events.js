@@ -1,5 +1,5 @@
 // Add events to this list using the format shown below. Dates must be YYYY-MM-DD.
-// The site automatically hides an event one calendar month after its end date.
+// The site automatically hides an event after its end date.
 // Optional fields: endDate, time, location, description, url, and linkLabel.
 //
 // Example:
