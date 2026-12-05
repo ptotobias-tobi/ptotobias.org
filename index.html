@@ -6,7 +6,7 @@
     <title>Tobias Elementary PTO</title>
     <meta
       name="description"
-      content="The central landing page for L.C. Tobias Elementary PTO purpose, volunteer information, fundraising, bylaws, and contact links."
+      content="The central landing page for L.C. Tobias Elementary PTO events, purpose, volunteer information, fundraising, bylaws, and contact links."
     >
     <link rel="canonical" href="https://tobiaspto.org/">
     <link rel="icon" href="favicon.ico" sizes="any">
@@ -265,6 +265,74 @@
         box-shadow: 0 10px 24px rgba(55, 32, 11, 0.08);
       }
 
+      .event-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .event-card {
+        display: grid;
+        grid-template-columns: minmax(5rem, auto) minmax(0, 1fr);
+        gap: 1rem;
+        align-items: start;
+      }
+
+      .event-date {
+        display: grid;
+        align-content: center;
+        min-height: 5rem;
+        padding: 0.6rem;
+        border-radius: 6px;
+        background: var(--orange-deep);
+        color: #fffdf8;
+        text-align: center;
+      }
+
+      .event-date span {
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        line-height: 1.2;
+        text-transform: uppercase;
+      }
+
+      .event-date strong {
+        font-size: 1.7rem;
+        line-height: 1.1;
+      }
+
+      .event-details {
+        display: grid;
+        gap: 0.45rem;
+      }
+
+      .event-meta {
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-weight: 700;
+      }
+
+      .event-description {
+        color: var(--muted);
+      }
+
+      .event-link {
+        font-weight: 800;
+      }
+
+      .event-status {
+        width: fit-content;
+        padding: 0.1rem 0.45rem;
+        border-radius: 999px;
+        background: #f5e5d2;
+        color: var(--orange-deep);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
       .card {
         padding: 1.1rem;
       }
@@ -412,6 +480,10 @@
       }
 
       @media (max-width: 860px) {
+        section {
+          scroll-margin-top: 190px;
+        }
+
         .nav {
           align-items: flex-start;
           flex-direction: column;
@@ -434,6 +506,7 @@
 
         .card-grid,
         .contact-list,
+        .event-grid,
         .fundraising-grid {
           grid-template-columns: 1fr;
         }
@@ -453,6 +526,10 @@
           max-width: 13rem;
         }
 
+        .event-card {
+          grid-template-columns: 4.5rem minmax(0, 1fr);
+        }
+
         .hero-actions,
         .social-links {
           align-items: stretch;
@@ -469,6 +546,7 @@
           <span>Tobias PTO</span>
         </a>
         <div class="nav-links">
+          <a href="#events" id="events-nav" hidden>Events</a>
           <a href="#purpose">Purpose</a>
           <a href="#what-we-do">What We Do</a>
           <a href="#volunteer">Volunteer</a>
@@ -494,6 +572,17 @@
           </div>
         </div>
         <img class="hero-mark" src="Tobias%20Tigers_Shield.png" alt="Tobias Tigers shield logo">
+      </section>
+
+      <section class="section" id="events" aria-labelledby="events-title" hidden>
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">Events</p>
+            <h2 id="events-title">What’s happening at Tobias</h2>
+            <p>Join Tobias families at an upcoming PTO event or catch up on a recent one.</p>
+          </div>
+          <div class="event-grid" id="event-list"></div>
+        </div>
       </section>
 
       <section class="section" id="purpose">
@@ -727,5 +816,97 @@
         Tobias Elementary students and families.
       </div>
     </footer>
+    <script src="events.js"></script>
+    <script>
+      (() => {
+        const events = Array.isArray(window.TOBIAS_PTO_EVENTS) ? window.TOBIAS_PTO_EVENTS : [];
+        const section = document.querySelector("#events");
+        const navLink = document.querySelector("#events-nav");
+        const eventList = document.querySelector("#event-list");
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const parseDate = (value) => {
+          const parts = String(value).split("-").map(Number);
+          if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+          const date = new Date(parts[0], parts[1] - 1, parts[2]);
+          return Number.isNaN(date.getTime()) ? null : date;
+        };
+
+        const displayDate = new Intl.DateTimeFormat("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        });
+
+        const visibleEvents = events
+          .map((event) => {
+            const start = parseDate(event.startDate);
+            const end = parseDate(event.endDate || event.startDate);
+            if (!start || !end) return null;
+            const hideAfter = new Date(end);
+            hideAfter.setMonth(hideAfter.getMonth() + 1);
+            return hideAfter >= today ? { ...event, start, end } : null;
+          })
+          .filter(Boolean)
+          .sort((a, b) => {
+            const aPast = a.end < today;
+            const bPast = b.end < today;
+            if (aPast !== bPast) return aPast ? 1 : -1;
+            return aPast ? b.start - a.start : a.start - b.start;
+          });
+
+        const addText = (parent, className, text, tagName = "p") => {
+          if (!text) return;
+          const element = document.createElement(tagName);
+          element.className = className;
+          element.textContent = text;
+          parent.append(element);
+        };
+
+        visibleEvents.forEach((event) => {
+          const card = document.createElement("article");
+          card.className = "card event-card";
+
+          const dateBlock = document.createElement("time");
+          dateBlock.className = "event-date";
+          dateBlock.dateTime = event.startDate;
+          addText(dateBlock, "", new Intl.DateTimeFormat("en-US", { month: "short" }).format(event.start), "span");
+          addText(dateBlock, "", event.start.getDate(), "strong");
+
+          const details = document.createElement("div");
+          details.className = "event-details";
+          if (event.end < today) addText(details, "event-status", "Recently held", "span");
+          addText(details, "", event.title, "h3");
+
+          const dateRange = event.start.getTime() === event.end.getTime()
+            ? displayDate.format(event.start)
+            : `${displayDate.format(event.start)}–${displayDate.format(event.end)}`;
+          const meta = [dateRange, event.time, event.location].filter(Boolean).join(" · ");
+          addText(details, "event-meta", meta);
+          addText(details, "event-description", event.description);
+
+          if (event.url) {
+            const link = document.createElement("a");
+            link.className = "event-link";
+            link.href = event.url;
+            link.textContent = event.linkLabel || "Event details";
+            if (/^https?:\/\//.test(event.url)) {
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+            }
+            details.append(link);
+          }
+
+          card.append(dateBlock, details);
+          eventList.append(card);
+        });
+
+        if (visibleEvents.length) {
+          section.hidden = false;
+          navLink.hidden = false;
+        }
+      })();
+    </script>
   </body>
 </html>
